@@ -1,0 +1,1144 @@
+{
+  "266": {
+    "inputs": {},
+    "class_type": "ImagePass",
+    "_meta": {
+      "title": "ImagePass"
+    }
+  },
+  "267": {
+    "inputs": {},
+    "class_type": "ImagePass",
+    "_meta": {
+      "title": "ImagePass"
+    }
+  },
+  "268": {
+    "inputs": {},
+    "class_type": "ImagePass",
+    "_meta": {
+      "title": "ImagePass"
+    }
+  },
+  "265": {
+    "inputs": {},
+    "class_type": "ImagePass",
+    "_meta": {
+      "title": "ImagePass"
+    }
+  },
+  "128": {
+    "inputs": {
+      "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "type": "minimax",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "Load CLIP"
+    }
+  },
+  "119": {
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load VAE"
+    }
+  },
+  "120": {
+    "inputs": {
+      "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load VAE"
+    }
+  },
+  "261": {
+    "inputs": {},
+    "class_type": "ImagePass",
+    "_meta": {
+      "title": "ImagePass"
+    }
+  },
+  "262": {
+    "inputs": {},
+    "class_type": "ImagePass",
+    "_meta": {
+      "title": "ImagePass"
+    }
+  },
+  "263": {
+    "inputs": {},
+    "class_type": "ImagePass",
+    "_meta": {
+      "title": "ImagePass"
+    }
+  },
+  "264": {
+    "inputs": {},
+    "class_type": "ImagePass",
+    "_meta": {
+      "title": "ImagePass"
+    }
+  },
+  "127": {
+    "inputs": {
+      "unet_name": "minimax_h3_ref2va_pruned_fp8_scaled.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Load Diffusion Model"
+    }
+  },
+  "328": {
+    "inputs": {
+      "value": 0
+    },
+    "class_type": "PrimitiveInt",
+    "_meta": {
+      "title": "最后一段完成后重置为 0"
+    }
+  },
+  "314": {
+    "inputs": {
+      "value": 0
+    },
+    "class_type": "PrimitiveInt",
+    "_meta": {
+      "title": "当前片段序号（自动更新，0=第一段，请勿手动递增）"
+    }
+  },
+  "333": {
+    "inputs": {
+      "sampler_name": "res_multistep"
+    },
+    "class_type": "KSamplerSelect",
+    "_meta": {
+      "title": "KSamplerSelect"
+    }
+  },
+  "123": {
+    "inputs": {},
+    "class_type": "MiniMaxH3TurboSampler",
+    "_meta": {
+      "title": "MiniMax H3 Turbo Sampler"
+    }
+  },
+  "115": {
+    "inputs": {
+      "aspect_ratio": "16:9 (Widescreen)",
+      "megapixels": 0.4,
+      "multiple": 32
+    },
+    "class_type": "ResolutionSelector",
+    "_meta": {
+      "title": "Resolution Selector (Size)"
+    }
+  },
+  "202": {
+    "inputs": {
+      "value": 20260907
+    },
+    "class_type": "PrimitiveInt",
+    "_meta": {
+      "title": "基础随机种子"
+    }
+  },
+  "200": {
+    "inputs": {
+      "value": 1
+    },
+    "class_type": "PrimitiveInt",
+    "_meta": {
+      "title": "分段数量（需与 === 拆出的段数一致）"
+    }
+  },
+  "331": {
+    "inputs": {
+      "lora_name": "minimax_h3_turbo_v4_step600_ema.safetensors",
+      "strength": 1.0,
+      "low_vram": false,
+      "model": [
+        "334",
+        0
+      ]
+    },
+    "class_type": "MiniMaxH3TurboLoRA",
+    "_meta": {
+      "title": "MiniMax H3 Turbo LoRA（v4-600 EMA）"
+    }
+  },
+  "280": {
+    "inputs": {
+      "prefix": "MiniMaxH3_segments/",
+      "suffix": "",
+      "input": [
+        "203",
+        0
+      ]
+    },
+    "class_type": "SomethingToString",
+    "_meta": {
+      "title": "Something To String"
+    }
+  },
+  "141": {
+    "inputs": {
+      "sage_attention": "auto",
+      "allow_compile": false,
+      "model": [
+        "127",
+        0
+      ]
+    },
+    "class_type": "PathchSageAttentionKJ",
+    "_meta": {
+      "title": "Patch Sage Attention KJ"
+    }
+  },
+  "316": {
+    "inputs": {
+      "prefix": "output/",
+      "suffix": "/tail_frames/segment_",
+      "input": [
+        "280",
+        0
+      ]
+    },
+    "class_type": "SomethingToString",
+    "_meta": {
+      "title": "Something To String"
+    }
+  },
+  "334": {
+    "class_type": "MiniMaxChunkFeedForward",
+    "inputs": {
+      "model": [
+        "141",
+        0
+      ],
+      "chunks": 2,
+      "seq_threshold": 4096
+    },
+    "_meta": {
+      "title": "H3 FFN分块省显存"
+    }
+  },
+  "124": {
+    "inputs": {
+      "scheduler": "simple",
+      "steps": 6,
+      "denoise": 1.0,
+      "model": [
+        "331",
+        0
+      ]
+    },
+    "class_type": "BasicScheduler",
+    "_meta": {
+      "title": "BasicScheduler"
+    }
+  },
+  "92": {
+    "inputs": {
+      "format": "auto",
+      "codec": "auto",
+      "video": [
+        "130",
+        0
+      ],
+      "filename_prefix": [
+        "283",
+        0
+      ]
+    },
+    "class_type": "SaveVideo",
+    "_meta": {
+      "title": "逐段保存 MP4（每个独立 Prompt）"
+    }
+  },
+  "121": {
+    "inputs": {
+      "samples": [
+        "125",
+        0
+      ],
+      "vae": [
+        "120",
+        0
+      ]
+    },
+    "class_type": "VAEDecodeAudio",
+    "_meta": {
+      "title": "VAE Decode Audio"
+    }
+  },
+  "122": {
+    "class_type": "VAEDecodeTiled",
+    "inputs": {
+      "samples": [
+        "125",
+        0
+      ],
+      "vae": [
+        "119",
+        0
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    },
+    "_meta": {
+      "title": "VAE分块解码"
+    }
+  },
+  "125": {
+    "inputs": {
+      "noise": [
+        "129",
+        0
+      ],
+      "guider": [
+        "126",
+        0
+      ],
+      "sampler": [
+        "123",
+        0
+      ],
+      "sigmas": [
+        "124",
+        0
+      ],
+      "latent_image": [
+        "136",
+        1
+      ]
+    },
+    "class_type": "SamplerCustomAdvanced",
+    "_meta": {
+      "title": "SamplerCustomAdvanced"
+    }
+  },
+  "126": {
+    "inputs": {
+      "model": [
+        "331",
+        0
+      ],
+      "conditioning": [
+        "390",
+        0
+      ]
+    },
+    "class_type": "BasicGuider",
+    "_meta": {
+      "title": "Basic Guider"
+    }
+  },
+  "129": {
+    "inputs": {
+      "noise_seed": [
+        "252",
+        0
+      ]
+    },
+    "class_type": "RandomNoise",
+    "_meta": {
+      "title": "RandomNoise"
+    }
+  },
+  "130": {
+    "inputs": {
+      "fps": 24.0,
+      "bit_depth": 8,
+      "images": [
+        "392",
+        0
+      ],
+      "audio": [
+        "392",
+        1
+      ]
+    },
+    "class_type": "CreateVideo",
+    "_meta": {
+      "title": "Create Video"
+    }
+  },
+  "131": {
+    "inputs": {
+      "expression": "max(5, round(a * 24)) + (5 - (max(5, round(a * 24)) % 17)) % 17",
+      "values.a": [
+        "406",
+        0
+      ]
+    },
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "H3 合法帧数（17n+5）"
+    }
+  },
+  "136": {
+    "inputs": {
+      "ref_image_size": "match",
+      "clip": [
+        "128",
+        0
+      ],
+      "vae": [
+        "119",
+        0
+      ],
+      "audio_vae": [
+        "120",
+        0
+      ],
+      "prompt": [
+        "404",
+        0
+      ],
+      "width": [
+        "115",
+        0
+      ],
+      "height": [
+        "115",
+        1
+      ],
+      "length": [
+        "131",
+        1
+      ],
+      "ref_images.ref_image_0": [
+        "309",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "261",
+        0
+      ],
+      "ref_images.ref_image_2": [
+        "262",
+        0
+      ],
+      "ref_images.ref_image_3": [
+        "263",
+        0
+      ],
+      "ref_images.ref_image_4": [
+        "264",
+        0
+      ],
+      "ref_images.ref_image_5": [
+        "265",
+        0
+      ],
+      "ref_images.ref_image_6": [
+        "266",
+        0
+      ],
+      "ref_images.ref_image_7": [
+        "267",
+        0
+      ],
+      "ref_images.ref_image_8": [
+        "268",
+        0
+      ]
+    },
+    "class_type": "MiniMaxH3ReferenceToVideo",
+    "_meta": {
+      "title": "MiniMax H3 分段参考生视频（完整参考容量）"
+    }
+  },
+  "252": {
+    "inputs": {
+      "operation": "add",
+      "a": [
+        "202",
+        0
+      ],
+      "b": [
+        "329",
+        1
+      ]
+    },
+    "class_type": "easy mathInt",
+    "_meta": {
+      "title": "Math Int"
+    }
+  },
+  "271": {
+    "inputs": {
+      "video": [
+        "92",
+        0
+      ]
+    },
+    "class_type": "GetVideoComponents",
+    "_meta": {
+      "title": "从裁切后视频提取帧"
+    }
+  },
+  "272": {
+    "inputs": {
+      "index": -1,
+      "any": [
+        "271",
+        0
+      ]
+    },
+    "class_type": "easy indexAnything",
+    "_meta": {
+      "title": "提取本段实际最后一帧"
+    }
+  },
+  "281": {
+    "inputs": {
+      "b": 1,
+      "operation": "add",
+      "a": [
+        "329",
+        1
+      ]
+    },
+    "class_type": "easy mathInt",
+    "_meta": {
+      "title": "Math Int"
+    }
+  },
+  "282": {
+    "inputs": {
+      "prefix": "/segment_",
+      "suffix": "",
+      "input": [
+        "281",
+        0
+      ]
+    },
+    "class_type": "SomethingToString",
+    "_meta": {
+      "title": "Something To String"
+    }
+  },
+  "283": {
+    "inputs": {
+      "delimiter": "",
+      "string1": [
+        "280",
+        0
+      ],
+      "string2": [
+        "282",
+        0
+      ]
+    },
+    "class_type": "JoinStrings",
+    "_meta": {
+      "title": "Join Strings"
+    }
+  },
+  "315": {
+    "inputs": {
+      "expression": "a == 0",
+      "values.a": [
+        "329",
+        1
+      ]
+    },
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "是否为第 1 段"
+    }
+  },
+  "319": {
+    "inputs": {
+      "prefix": "",
+      "suffix": "",
+      "input": [
+        "363:336",
+        0
+      ]
+    },
+    "class_type": "SomethingToString",
+    "_meta": {
+      "title": "Something To String"
+    }
+  },
+  "320": {
+    "inputs": {
+      "delimiter": "",
+      "string1": [
+        "316",
+        0
+      ],
+      "string2": [
+        "319",
+        0
+      ]
+    },
+    "class_type": "JoinStrings",
+    "_meta": {
+      "title": "Join Strings"
+    }
+  },
+  "321": {
+    "inputs": {
+      "output_folder": "output",
+      "caption_file_extension": ".txt",
+      "images": [
+        "394",
+        1
+      ],
+      "filename_prefix": [
+        "398",
+        0
+      ]
+    },
+    "class_type": "SaveImageKJ",
+    "_meta": {
+      "title": "尾帧落盘（仅预览/完成标记）"
+    }
+  },
+  "324": {
+    "inputs": {
+      "comparison": "a < b",
+      "a": [
+        "281",
+        0
+      ],
+      "b": [
+        "329",
+        0
+      ]
+    },
+    "class_type": "easy compare",
+    "_meta": {
+      "title": "Compare"
+    }
+  },
+  "325": {
+    "inputs": {
+      "node_id": 314,
+      "widget_name": "value",
+      "signal": [
+        "321",
+        0
+      ],
+      "int_value": [
+        "327",
+        0
+      ]
+    },
+    "class_type": "ImpactSetWidgetValue",
+    "_meta": {
+      "title": "Set Widget Value"
+    }
+  },
+  "326": {
+    "inputs": {
+      "signal": [
+        "325",
+        0
+      ],
+      "mode": [
+        "324",
+        0
+      ]
+    },
+    "class_type": "ImpactQueueTrigger",
+    "_meta": {
+      "title": "Queue Trigger"
+    }
+  },
+  "327": {
+    "inputs": {
+      "cond": [
+        "324",
+        0
+      ],
+      "tt_value": [
+        "281",
+        0
+      ],
+      "ff_value": [
+        "328",
+        0
+      ]
+    },
+    "class_type": "ImpactConditionalBranch",
+    "_meta": {
+      "title": "ImpactConditionalBranch"
+    }
+  },
+  "329": {
+    "inputs": {
+      "signal": [
+        "200",
+        0
+      ],
+      "value": [
+        "363:340",
+        0
+      ]
+    },
+    "class_type": "ImpactExecutionOrderController",
+    "_meta": {
+      "title": "校验完成后才放行本段生成"
+    }
+  },
+  "330": {
+    "inputs": {
+      "images": [
+        "272",
+        0
+      ]
+    },
+    "class_type": "PreviewImage",
+    "_meta": {
+      "title": "Preview Image"
+    }
+  },
+  "363:336": {
+    "inputs": {
+      "b": 1,
+      "operation": "add",
+      "a": [
+        "314",
+        0
+      ]
+    },
+    "class_type": "easy mathInt",
+    "_meta": {
+      "title": "Math Int"
+    }
+  },
+  "363:335": {
+    "inputs": {
+      "noise_seed": 0
+    },
+    "class_type": "RandomNoise",
+    "_meta": {
+      "title": "RandomNoise"
+    }
+  },
+  "363:337": {
+    "inputs": {
+      "signal": [
+        "363:335",
+        0
+      ],
+      "value": [
+        "320",
+        0
+      ]
+    },
+    "class_type": "ImpactExecutionOrderController",
+    "_meta": {
+      "title": "每条 Prompt 强制刷新磁盘检查"
+    }
+  },
+  "363:338": {
+    "inputs": {
+      "file_name": "tail_00001_",
+      "file_extension": "png",
+      "file_path": [
+        "363:337",
+        1
+      ]
+    },
+    "class_type": "easy isFileExist",
+    "_meta": {
+      "title": "防重复：检查相对 output 目录中的尾帧标记"
+    }
+  },
+  "363:339": {
+    "inputs": {
+      "expression": "not a",
+      "values.a": [
+        "363:338",
+        0
+      ]
+    },
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "仅当本段尚未完成时允许生成"
+    }
+  },
+  "363:340": {
+    "inputs": {
+      "continue": [
+        "363:339",
+        2
+      ],
+      "in": [
+        "314",
+        0
+      ]
+    },
+    "class_type": "easy blocker",
+    "_meta": {
+      "title": "重复段拦截器（模型加载与采样前停止）"
+    }
+  },
+  "386": {
+    "inputs": {
+      "prefix": "",
+      "suffix": "/latent_context",
+      "input": [
+        "280",
+        0
+      ]
+    },
+    "class_type": "SomethingToString",
+    "_meta": {
+      "title": "Something To String"
+    }
+  },
+  "387": {
+    "inputs": {
+      "prefix": "",
+      "suffix": "/clip",
+      "input": [
+        "386",
+        0
+      ]
+    },
+    "class_type": "SomethingToString",
+    "_meta": {
+      "title": "Something To String"
+    }
+  },
+  "388": {
+    "inputs": {
+      "latent_path": [
+        "386",
+        0
+      ],
+      "clip_index": [
+        "329",
+        1
+      ]
+    },
+    "class_type": "MiniMaxH3MotionContextLoadLatent",
+    "_meta": {
+      "title": "读取上一段 H3 联合音视频 Latent"
+    }
+  },
+  "389": {
+    "inputs": {
+      "context_length": "22",
+      "audio_context_length": 24,
+      "conditioning": [
+        "136",
+        0
+      ],
+      "vae": [
+        "119",
+        0
+      ],
+      "latent": [
+        "136",
+        1
+      ],
+      "context_latent": [
+        "388",
+        0
+      ],
+      "audio_vae": [
+        "120",
+        0
+      ]
+    },
+    "class_type": "MiniMaxH3MotionContext",
+    "_meta": {
+      "title": "后续段：22帧画面 + 24帧音频 Latent 上下文"
+    }
+  },
+  "390": {
+    "inputs": {
+      "cond": [
+        "315",
+        2
+      ],
+      "tt_value": [
+        "136",
+        0
+      ],
+      "ff_value": [
+        "389",
+        0
+      ]
+    },
+    "class_type": "ImpactConditionalBranch",
+    "_meta": {
+      "title": "ImpactConditionalBranch"
+    }
+  },
+  "391": {
+    "inputs": {
+      "cond": [
+        "315",
+        2
+      ],
+      "tt_value": [
+        "328",
+        0
+      ],
+      "ff_value": [
+        "389",
+        1
+      ]
+    },
+    "class_type": "ImpactConditionalBranch",
+    "_meta": {
+      "title": "ImpactConditionalBranch"
+    }
+  },
+  "393": {
+    "inputs": {
+      "latent": [
+        "125",
+        0
+      ],
+      "filename_prefix": [
+        "387",
+        0
+      ],
+      "clip_index": [
+        "281",
+        0
+      ]
+    },
+    "class_type": "MiniMaxH3MotionContextSaveLatent",
+    "_meta": {
+      "title": "保存本段 H3 联合音视频 Latent"
+    }
+  },
+  "394": {
+    "inputs": {
+      "signal": [
+        "393",
+        0
+      ],
+      "value": [
+        "272",
+        0
+      ]
+    },
+    "class_type": "ImpactExecutionOrderController",
+    "_meta": {
+      "title": "Latent落盘后才放行尾帧保存"
+    }
+  },
+  "396": {
+    "inputs": {
+      "prefix": "",
+      "suffix": "/tail_frames/segment_",
+      "input": [
+        "280",
+        0
+      ]
+    },
+    "class_type": "SomethingToString",
+    "_meta": {
+      "title": "Something To String"
+    }
+  },
+  "397": {
+    "inputs": {
+      "delimiter": "",
+      "string1": [
+        "396",
+        0
+      ],
+      "string2": [
+        "319",
+        0
+      ]
+    },
+    "class_type": "JoinStrings",
+    "_meta": {
+      "title": "Join Strings"
+    }
+  },
+  "398": {
+    "inputs": {
+      "prefix": "",
+      "suffix": "/tail",
+      "input": [
+        "397",
+        0
+      ]
+    },
+    "class_type": "SomethingToString",
+    "_meta": {
+      "title": "Something To String"
+    }
+  },
+  "392": {
+    "inputs": {
+      "fps": 24.0,
+      "match_tail": true,
+      "images": [
+        "122",
+        0
+      ],
+      "trim_frames": [
+        "391",
+        0
+      ],
+      "audio": [
+        "121",
+        0
+      ]
+    },
+    "class_type": "MiniMaxH3MotionContextTrim",
+    "_meta": {
+      "title": "单采成片裁掉重复上下文并校准音画尾部"
+    }
+  },
+  "203": {
+    "inputs": {
+      "value": "auto_test_001"
+    },
+    "class_type": "PrimitiveString",
+    "_meta": {
+      "title": "运行名称（每次请改名，避免混放）"
+    }
+  },
+  "309": {
+    "inputs": {},
+    "class_type": "ImagePass",
+    "_meta": {
+      "title": "ImagePass"
+    }
+  },
+  "402": {
+    "inputs": {
+      "delimiter": "&",
+      "start_index": 0,
+      "skip_every": 0,
+      "max_count": 10,
+      "text": [
+        "401",
+        0
+      ]
+    },
+    "class_type": "TextSplitByDelimiter",
+    "_meta": {
+      "title": "Text Split By Delimiter"
+    }
+  },
+  "404": {
+    "inputs": {
+      "index": 2,
+      "any": [
+        "402",
+        0
+      ]
+    },
+    "class_type": "easy indexAnything",
+    "_meta": {
+      "title": "列表索引 2：当前段提示词正文"
+    }
+  },
+  "403": {
+    "inputs": {
+      "index": 1,
+      "any": [
+        "402",
+        0
+      ]
+    },
+    "class_type": "easy indexAnything",
+    "_meta": {
+      "title": "列表索引 1：当前段时长"
+    }
+  },
+  "400": {
+    "inputs": {
+      "delimiter": "===",
+      "start_index": 0,
+      "skip_every": 0,
+      "max_count": 1000,
+      "text": [
+        "399",
+        0
+      ]
+    },
+    "class_type": "TextSplitByDelimiter",
+    "_meta": {
+      "title": "Text Split By Delimiter"
+    }
+  },
+  "399": {
+    "inputs": {
+      "value": "## 第 01 段\n& 5 &\n一只橘猫在洒满午后阳光的窗台上伸懒腰，镜头缓慢推近。"
+    },
+    "class_type": "PrimitiveStringMultiline",
+    "_meta": {
+      "title": "一次性填入全部分段脚本（用 === 分段）"
+    }
+  },
+  "407": {
+    "inputs": {
+      "anything": [
+        "404",
+        0
+      ]
+    },
+    "class_type": "easy showAnything",
+    "_meta": {
+      "title": "Show Any"
+    }
+  },
+  "405": {
+    "inputs": {
+      "output_type": "float",
+      "*": [
+        "403",
+        0
+      ]
+    },
+    "class_type": "easy convertAnything",
+    "_meta": {
+      "title": "Convert Any"
+    }
+  },
+  "406": {
+    "inputs": {
+      "expression": "min(15, max(5, a))",
+      "values.a": [
+        "405",
+        0
+      ]
+    },
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "限制当前段时长 5–15 秒"
+    }
+  },
+  "401": {
+    "inputs": {
+      "any": [
+        "400",
+        0
+      ],
+      "index": [
+        "329",
+        1
+      ]
+    },
+    "class_type": "easy indexAnything",
+    "_meta": {
+      "title": "按 Impact 当前段号选择分段"
+    }
+  }
+}

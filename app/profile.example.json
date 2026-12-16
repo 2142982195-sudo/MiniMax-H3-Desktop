@@ -1,0 +1,5 @@
+{
+  "tier": "rtx50",
+  "sage_mode": "sageattn_qk_int8_pv_fp8_cuda++",
+  "label": "RTX 50 系 (CUDA 13.0)"
+}
