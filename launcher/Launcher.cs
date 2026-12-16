@@ -11,14 +11,19 @@ namespace MiniMaxH3Launcher
         static void Main(string[] args)
         {
             string baseDir = AppDomain.CurrentDomain.BaseDirectory;
-            string pyw = Path.Combine(baseDir, "python_embeded", "pythonw.exe");
-            string py = Path.Combine(baseDir, "python_embeded", "python.exe");
+            string[] pyCandidates = new string[] {
+                Path.Combine(baseDir, "python_embeded", "pythonw.exe"),
+                Path.Combine(baseDir, "python_embeded", "Scripts", "pythonw.exe"),
+                Path.Combine(baseDir, "python_embeded", "python.exe"),
+                Path.Combine(baseDir, "python_embeded", "Scripts", "python.exe")
+            };
+            string exeToUse = null;
+            foreach (string c in pyCandidates) { if (File.Exists(c)) { exeToUse = c; break; } }
             string serverPyc = Path.Combine(baseDir, "app", "launcher_server.pyc");
             string serverPy = Path.Combine(baseDir, "app", "launcher_server.py");
             string serverEntry = File.Exists(serverPyc) ? serverPyc : serverPy;
 
-            string exeToUse = File.Exists(pyw) ? pyw : py;
-            if (!File.Exists(exeToUse) || !File.Exists(serverEntry))
+            if (exeToUse == null || !File.Exists(serverEntry))
             {
                 MessageBox.Show(
                     "未找到运行环境或程序文件，请确认已完整解压压缩包后再运行。",

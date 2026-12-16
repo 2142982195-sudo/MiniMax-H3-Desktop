@@ -54,14 +54,25 @@ MiniMax-H3-Desktop/
 
 ## 快速部署使用
 
+### 方式一：图形化一键安装程序（强烈推荐，新手首选）
+
+无需提前安装 Python 或 Git，直接下载独立安装程序（仅 ~38 KB）：
+
+- **[点击下载 `MiniMax_H3_Setup.exe`](https://github.com/2142982195-sudo/MiniMax-H3-Desktop/raw/main/MiniMax_H3_Setup.exe)**
+
+双击打开安装向导后：
+1. 程序会自动检测你的显卡型号并默认勾选 **RTX 50 系 (CUDA 13.0)** 或 **RTX 30/40 系 (CUDA 12.8)**；
+2. 保持默认纯英文安装路径（如 `D:\MiniMax-H3-Desktop`）和勾选 **国内高速镜像**；
+3. 点击 **【开始一键安装】**，全自动完成绿色 Python 3.13 + ComfyUI + PyTorch + Triton + SageAttention 2.2 + 全部 7 个必备插件 + 桌面快捷方式安装；
+4. 安装完毕后打开软件，点左侧 **【模型下载】** 一键通过魔搭国内直连下载 MiniMax H3 模型，完成后点【刷新模型】即可出片！
+
+### 方式二：手动集成到已有 ComfyUI
+
 1. 将本仓库中的 `app/` 放到你的 ComfyUI 便携根目录（与 `python_embeded/`、`ComfyUI/` 同级）。
 2. 复制 `app/profile.example.json` 为 `app/profile.json`，按显卡型号配置：
    - **RTX 50 系**：`"sage_mode": "sageattn_qk_int8_pv_fp8_cuda++"`
    - **RTX 30 / 40 系**：`"sage_mode": "auto"`
 3. 双击 `launcher/build_exe.bat` 编译出根目录的 `MiniMax_H3_视频生成器.exe`（或直接运行 `python_embeded\python.exe -s app\launcher_server.py`）。
-4. 双击 `MiniMax_H3_视频生成器.exe` 打开界面：
-   - 点左侧 **【模型下载】** 通过 ModelScope 魔搭国内直连下载 MiniMax H3 所需模型（主模型 + Qwen3VL 文本编码器 + 视频/音频 VAE + 4 步加速 LoRA）。
-   - 下载完成后点顶部 **【刷新模型】**，即可开始单段极速生成或多段无缝长视频生成。
 
 ---
 

@@ -23,6 +23,10 @@ APP_DIR = os.path.dirname(os.path.abspath(__file__))
 ROOT_DIR = os.path.dirname(APP_DIR)
 COMFY_DIR = os.path.join(ROOT_DIR, "ComfyUI")
 PYTHON_EMBEDED = os.path.join(ROOT_DIR, "python_embeded", "python.exe")
+if not os.path.exists(PYTHON_EMBEDED):
+    _alt_py = os.path.join(ROOT_DIR, "python_embeded", "Scripts", "python.exe")
+    if os.path.exists(_alt_py):
+        PYTHON_EMBEDED = _alt_py
 LONG_TEMPLATE_PATH = os.path.join(APP_DIR, "long_video_template.json")
 PROFILE_PATH = os.path.join(APP_DIR, "profile.json")
 
